@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+  <h1>Login</h1>
+  <form  method="post">
+    {% csrf_token %}
+    {% load crispy_forms_tags %}
+    {{form|crispy}}
+    <button class="btn btn-success">Login</button>
+    <p>Si no tiene cuenta cree una <a href="{% url 'register' %}">aqui</a></p>
+  </form>
+{% endblock %}
